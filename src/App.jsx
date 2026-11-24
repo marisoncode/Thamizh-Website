@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { HelmetProvider } from 'react-helmet-async';
 import { scroller } from 'react-scroll';
 import SEO from './components/SEO';
@@ -13,9 +14,11 @@ import Testimonials from './components/Testimonials';
 import Owner from './components/Owner';
 import Contact from './components/Contact';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import WaterDropCursor from './components/WaterDropCursor';
 import Footer from './components/Footer';
 import StickySection from './components/StickySection';
 import LessonDetail from './components/LessonDetail';
+import AdventurePageTransition from './components/AdventurePageTransition';
 import { getLessonBySlug } from './data/lessons';
 
 const parseLessonSlugFromHash = () => {
@@ -30,6 +33,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeLessonSlug, setActiveLessonSlug] = useState(parseLessonSlugFromHash);
   const [pendingScrollTarget, setPendingScrollTarget] = useState(null);
+  const [transitioningLesson, setTransitioningLesson] = useState(null);
 
   const handlePreloaderFinished = useCallback(() => {
     setIsLoading(false);
@@ -69,11 +73,25 @@ function App() {
   }, [activeLessonSlug, pendingScrollTarget]);
 
   const handleSelectLesson = useCallback((slug) => {
-    setActiveLessonSlug(slug);
-    if (window.location.hash !== `#/lessons/${slug}`) {
-      window.location.hash = `#/lessons/${slug}`;
+    if (activeLessonSlug === slug) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTransitioningLesson(slug);
+  }, [activeLessonSlug]);
+
+  const handlePageSwap = useCallback(() => {
+    if (transitioningLesson) {
+      setActiveLessonSlug(transitioningLesson);
+      if (window.location.hash !== `#/lessons/${transitioningLesson}`) {
+        window.location.hash = `#/lessons/${transitioningLesson}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [transitioningLesson]);
+
+  const handleTransitionFinish = useCallback(() => {
+    setTransitioningLesson(null);
   }, []);
 
   const handleNavigateHome = useCallback((sectionId = 'home') => {
@@ -184,6 +202,17 @@ function App() {
               </>
             )}
           </main>
+          <AnimatePresence>
+            {transitioningLesson && (
+              <AdventurePageTransition
+                key={transitioningLesson}
+                targetSlug={transitioningLesson}
+                onPageSwap={handlePageSwap}
+                onFinish={handleTransitionFinish}
+              />
+            )}
+          </AnimatePresence>
+          <WaterDropCursor />
           <FloatingWhatsApp />
           <Footer
             isDetailPage={Boolean(activeLesson)}

@@ -25,8 +25,8 @@ const Quotes = () => {
   };
 
   return (
-    <section className="pb-24 pt-32 lg:pt-48 bg-white relative overflow-visible">
-      {/* Stable Dolphin 1 (Right side) */}
+    <section className="pb-16 sm:pb-24 pt-10 sm:pt-14 md:pt-16 bg-white relative overflow-visible">
+      {/* Leaping Dolphin 1 (Right side) - positioned cleanly at section boundary */}
       <img
         src={dolphinImg}
         alt="Dolphin"
@@ -34,9 +34,9 @@ const Quotes = () => {
         loading="lazy"
         width={224}
         height={224}
-        className="absolute right-4 sm:right-10 top-0 sm:top-2 lg:top-4 w-28 sm:w-36 md:w-48 lg:w-56 object-contain drop-shadow-2xl z-10 pointer-events-none"
+        className="absolute right-3 sm:right-8 md:right-12 -top-10 sm:-top-14 md:-top-18 w-20 sm:w-28 md:w-36 lg:w-44 object-contain drop-shadow-xl z-20 pointer-events-none"
       />
-      {/* Stable Dolphin 2 (Left side) */}
+      {/* Leaping Dolphin 2 (Left side) - positioned cleanly at section boundary */}
       <img
         src={dolphinImg}
         alt="Dolphin"
@@ -44,30 +44,31 @@ const Quotes = () => {
         loading="lazy"
         width={224}
         height={224}
-        className="absolute left-4 sm:left-10 top-0 sm:top-2 lg:top-4 w-28 sm:w-36 md:w-48 lg:w-56 object-contain drop-shadow-2xl z-10 pointer-events-none"
+        className="absolute left-3 sm:left-8 md:left-12 -top-10 sm:-top-14 md:-top-18 w-20 sm:w-28 md:w-36 lg:w-44 object-contain drop-shadow-xl z-20 pointer-events-none"
         style={{ transform: 'scaleX(-1)' }}
       />
+
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <motion.div 
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10"
         >
           {quotes.map((quote, index) => (
             <motion.div 
               key={index}
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className={`rounded-3xl p-10 relative overflow-visible ${quote.bg} group transition-all duration-300`}
+              className={`rounded-3xl p-7 sm:p-8 md:p-10 relative overflow-visible ${quote.bg} group transition-all duration-300`}
             >
               {/* Quote Icon */}
-              <div className={`absolute -top-6 -left-4 ${quote.color} text-7xl drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)]`}>
+              <div className={`absolute -top-5 sm:-top-6 -left-3 sm:-left-4 ${quote.color} text-5xl sm:text-6xl md:text-7xl drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)]`}>
                 <FaQuoteLeft />
               </div>
               
-              <p className="text-xl font-medium relative z-10 italic mt-4 text-center leading-relaxed text-gray-200">
+              <p className="text-base sm:text-lg md:text-xl font-medium relative z-10 italic mt-3 sm:mt-4 text-center leading-relaxed text-gray-200">
                 "{quote.text}"
               </p>
             </motion.div>
