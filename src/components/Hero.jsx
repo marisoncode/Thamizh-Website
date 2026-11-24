@@ -5,7 +5,8 @@ import {
   FaAward, 
   FaLifeRing, 
   FaSun, 
-  FaCompass 
+  FaCompass,
+  FaWater
 } from 'react-icons/fa';
 
 import heroBg from '../assets/elegant_hero_bg.webp';
@@ -40,10 +41,31 @@ const HERO_CARDS = [
   },
 ];
 
+// Clean cohesive professional icons (No emojis, unified ocean cyan theme)
 const TRAIL_PILLS = [
-  { slug: 'kayaking', label: 'Mangrove & Sea Kayak', icon: '🛶' },
-  { slug: 'sup', label: 'Stand-Up Paddle (SUP)', icon: '🏄‍♂️' },
-  { slug: 'surfing', label: 'Ocean Surf Coaching', icon: '🌊' },
+  { 
+    slug: 'kayaking', 
+    label: 'Mangrove & Sea Kayak', 
+    icon: (
+      <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M2.5 12c2.5-4 16.5-4 19 0-2.5 4-16.5 4-19 0zm9.5-2.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" />
+      </svg>
+    ) 
+  },
+  { 
+    slug: 'sup', 
+    label: 'Stand-Up Paddle (SUP)', 
+    icon: (
+      <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v20M8 5l4-3 4 3M9 19l3 3 3-3" />
+      </svg>
+    ) 
+  },
+  { 
+    slug: 'surfing', 
+    label: 'Ocean Surf Waves', 
+    icon: <FaWater className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300 shrink-0" /> 
+  },
 ];
 
 const Hero = ({ onSelectLesson }) => {
@@ -69,8 +91,8 @@ const Hero = ({ onSelectLesson }) => {
         <div className="absolute inset-0 bg-gradient-to-r from-deepBlue/95 via-deepBlue/80 to-deepBlue/40"></div>
       </motion.div>
 
-      {/* Main Content Container - Centered with generous breathing room */}
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 flex flex-col lg:flex-row items-center gap-6 sm:gap-8 lg:gap-10 pt-8 sm:pt-12 md:pt-14 pb-8 sm:pb-12 my-auto">
+      {/* Main Content Container - Well balanced across mobile and desktop */}
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 flex flex-col lg:flex-row items-center gap-6 sm:gap-8 lg:gap-10 pt-6 sm:pt-10 md:pt-14 pb-8 sm:pb-12 my-auto">
         {/* Left: Text Content */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -78,23 +100,19 @@ const Hero = ({ onSelectLesson }) => {
           transition={{ duration: 0.7 }}
           className="lg:w-[46%] xl:w-[44%] text-white w-full"
         >
-          {/* Innovation: Pioneer Beacon & School Badge */}
+          {/* Pioneer Badge: Clean, Bold, Cohesive on all screens */}
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-cyan-300/40 text-cyan-200 text-xs sm:text-sm font-semibold mb-3 sm:mb-4 shadow-[0_0_20px_rgba(6,182,212,0.25)] flex-wrap"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-cyan-950/70 backdrop-blur-md border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold mb-3 sm:mb-4 shadow-[0_0_25px_rgba(6,182,212,0.3)] max-w-full"
           >
-            <span className="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-80"></span>
-              <span className="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-amber-400"></span>
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-80"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300"></span>
             </span>
-            <span className="text-amber-300 font-extrabold uppercase tracking-wider text-[10px] sm:text-xs">
-              Pondicherry's 1st Pioneer
-            </span>
-            <span className="text-cyan-300/40 hidden sm:inline">•</span>
-            <span className="text-gray-100 font-medium tracking-wide text-[11px] sm:text-sm">
-              Kayaking & Paddling School
+            <span className="text-white font-extrabold tracking-wide text-xs sm:text-sm truncate">
+              Pondicherry's 1st Kayaking & Paddling School
             </span>
           </motion.div>
 
@@ -102,7 +120,7 @@ const Hero = ({ onSelectLesson }) => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold leading-[1.15] mb-3 sm:mb-4 text-white tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold leading-[1.14] mb-3 sm:mb-4 text-white tracking-tight"
             style={{ textShadow: "0px 10px 30px rgba(0,0,0,0.85)" }}
           >
             Pondicherry's First <br className="hidden sm:block" />
@@ -120,15 +138,15 @@ const Hero = ({ onSelectLesson }) => {
             Paddle calm mangroves & ride ocean waves. 100% beginner-friendly.
           </motion.p>
 
-          {/* Innovation: Interactive Adventure Trail Selector */}
+          {/* Clean Unified Trail Selector Pills (Bigger, Cohesive Ocean Colors, No Emojis) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.38 }}
-            className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4 sm:mb-6"
+            className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5 sm:mb-6"
           >
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 mr-1">
-              <FaCompass className="text-cyan-300 w-3 h-3 sm:w-3.5 sm:h-3.5" /> Trails:
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 mr-1">
+              <FaCompass className="text-cyan-300 w-3.5 h-3.5 sm:w-4 sm:h-4" /> Trails:
             </span>
             {TRAIL_PILLS.map((pill) => (
               <button
@@ -137,14 +155,14 @@ const Hero = ({ onSelectLesson }) => {
                 onClick={() => onSelectLesson?.(pill.slug)}
                 onMouseEnter={() => setActiveHighlight(pill.slug)}
                 onMouseLeave={() => setActiveHighlight(null)}
-                className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-300 border flex items-center gap-1.5 cursor-pointer backdrop-blur-md ${
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 border flex items-center gap-2 cursor-pointer backdrop-blur-md ${
                   activeHighlight === pill.slug
-                    ? 'bg-cyan-500/30 border-cyan-300 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] scale-105'
-                    : 'bg-white/10 border-white/20 text-gray-200 hover:bg-white/20 hover:border-cyan-300/60'
+                    ? 'bg-cyan-500/35 border-cyan-300 text-white shadow-[0_0_18px_rgba(6,182,212,0.55)] scale-105'
+                    : 'bg-white/10 border-white/25 text-gray-100 hover:bg-white/20 hover:border-cyan-300/60'
                 }`}
                 title={`Explore ${pill.label}`}
               >
-                <span>{pill.icon}</span>
+                {pill.icon}
                 <span>{pill.label}</span>
               </button>
             ))}
@@ -158,7 +176,7 @@ const Hero = ({ onSelectLesson }) => {
             className="flex flex-wrap items-center gap-3 sm:gap-4"
           >
             <Link to="adventures" smooth={true} duration={500} offset={-70} className="flex">
-              <button className="inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3.5 md:px-9 text-sm sm:text-base md:text-lg font-bold bg-oceanBlue text-white rounded-full hover:bg-turquoise hover:-translate-y-1 hover:scale-105 transition-all duration-300 shadow-lg border border-oceanBlue cursor-pointer">
+              <button className="inline-flex items-center justify-center px-6 py-3 sm:px-8 sm:py-3.5 md:px-9 text-base sm:text-lg font-bold bg-oceanBlue text-white rounded-full hover:bg-turquoise hover:-translate-y-1 hover:scale-105 transition-all duration-300 shadow-lg border border-oceanBlue cursor-pointer">
                 Explore Adventures
               </button>
             </Link>
@@ -166,7 +184,7 @@ const Hero = ({ onSelectLesson }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3.5 md:px-9 text-sm sm:text-base md:text-lg font-bold text-deepBlue transition-all duration-300 bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_0_30px_rgba(0,212,255,0.8)] hover:-translate-y-1 hover:scale-105 overflow-hidden group"
+              className="relative inline-flex items-center justify-center px-6 py-3 sm:px-8 sm:py-3.5 md:px-9 text-base sm:text-lg font-bold text-deepBlue transition-all duration-300 bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_0_30px_rgba(0,212,255,0.8)] hover:-translate-y-1 hover:scale-105 overflow-hidden group"
             >
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-white via-[#e0f7fa] to-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></span>
               <span className="relative flex items-center gap-2">
@@ -178,46 +196,46 @@ const Hero = ({ onSelectLesson }) => {
             </a>
           </motion.div>
 
-          {/* Innovation: Glassmorphic Trust & Safety Micro-Stats (Bottom Words - Fully Visible with Safe Spacing) */}
+          {/* 3 Trust Points - Prominent, Bigger, and Cohesive on Mobile & Desktop */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-6 sm:mt-7 pt-4 sm:pt-5 border-t border-white/20 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg"
+            className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/20 grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl"
           >
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 backdrop-blur-md text-amber-300 border border-white/10 shadow-sm shrink-0">
-                <FaAward className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 border border-white/15 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 hover:bg-white/15 transition-all">
+              <div className="p-2 sm:p-2.5 rounded-xl bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 shrink-0">
+                <FaAward className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <div className="text-[11px] sm:text-xs font-extrabold text-white leading-tight">#1 Pioneer</div>
-                <div className="text-[9px] sm:text-[10px] text-gray-200 leading-tight">1st in Pondy</div>
+                <div className="text-xs sm:text-sm md:text-base font-extrabold text-white leading-tight">#1 Pioneer</div>
+                <div className="text-[10px] sm:text-xs text-cyan-200/90 font-medium leading-tight mt-0.5">1st in Pondy</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 backdrop-blur-md text-cyan-300 border border-white/10 shadow-sm shrink-0">
-                <FaLifeRing className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 border border-white/15 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 hover:bg-white/15 transition-all">
+              <div className="p-2 sm:p-2.5 rounded-xl bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 shrink-0">
+                <FaLifeRing className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <div className="text-[11px] sm:text-xs font-extrabold text-white leading-tight">100% Safe</div>
-                <div className="text-[9px] sm:text-[10px] text-gray-200 leading-tight">No Swim Req.</div>
+                <div className="text-xs sm:text-sm md:text-base font-extrabold text-white leading-tight">100% Safe</div>
+                <div className="text-[10px] sm:text-xs text-cyan-200/90 font-medium leading-tight mt-0.5">No Swim Req.</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 backdrop-blur-md text-yellow-300 border border-white/10 shadow-sm shrink-0">
-                <FaSun className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 border border-white/15 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 hover:bg-white/15 transition-all">
+              <div className="p-2 sm:p-2.5 rounded-xl bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 shrink-0">
+                <FaSun className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <div className="text-[11px] sm:text-xs font-extrabold text-white leading-tight">Daily Slots</div>
-                <div className="text-[9px] sm:text-[10px] text-gray-200 leading-tight">Sunrise/Set</div>
+                <div className="text-xs sm:text-sm md:text-base font-extrabold text-white leading-tight">Daily Slots</div>
+                <div className="text-[10px] sm:text-xs text-cyan-200/90 font-medium leading-tight mt-0.5">Sunrise & Set</div>
               </div>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Right: 3 Clean Editorial Lesson Cards (Kayaking, SUP, Surfing) - Slightly enlarged & responsive */}
+        {/* Right: 3 Clean Editorial Lesson Cards (Kayaking, SUP, Surfing) */}
         <div className="lg:w-[54%] xl:w-[56%] w-full">
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5 h-[275px] xs:h-[315px] sm:h-[375px] md:h-[430px] lg:h-[475px] xl:h-[500px]">
             {HERO_CARDS.map((card) => {
@@ -255,9 +273,7 @@ const Hero = ({ onSelectLesson }) => {
                     />
 
                     {/* Gradient Overlay for high-contrast legible text */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
-
-
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
                     {/* Bottom Content: Only White Title */}
                     <div className="absolute bottom-3 sm:bottom-4 md:bottom-5 left-2 sm:left-3.5 right-2 sm:right-3.5">
@@ -273,7 +289,7 @@ const Hero = ({ onSelectLesson }) => {
         </div>
       </div>
 
-      {/* Smooth Ocean Wave Transition cleanly in-flow at the bottom of Hero (Never overlaps text) */}
+      {/* Smooth Ocean Wave Transition cleanly in-flow at the bottom of Hero */}
       <div className="w-full overflow-hidden leading-none relative z-10 -mb-px pointer-events-none">
         <svg
           className="relative block w-full h-7 sm:h-10 md:h-14 lg:h-16 text-white"

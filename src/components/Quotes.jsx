@@ -25,27 +25,26 @@ const Quotes = () => {
   };
 
   return (
-    <section className="pb-16 sm:pb-24 pt-10 sm:pt-14 md:pt-16 bg-white relative overflow-visible">
-      {/* Leaping Dolphin 1 (Right side) - positioned cleanly at section boundary */}
+    <section className="pb-16 sm:pb-24 pt-16 sm:pt-24 md:pt-28 bg-white relative overflow-visible">
+      {/* Leaping Dolphin 1 (Right side) - Restored to grand, majestic size */}
       <img
         src={dolphinImg}
         alt="Dolphin"
         aria-hidden="true"
         loading="lazy"
-        width={224}
-        height={224}
-        className="absolute right-3 sm:right-8 md:right-12 -top-10 sm:-top-14 md:-top-18 w-20 sm:w-28 md:w-36 lg:w-44 object-contain drop-shadow-xl z-20 pointer-events-none"
+        width={320}
+        height={320}
+        className="absolute right-2 sm:right-6 md:right-10 lg:right-14 -top-14 sm:-top-20 md:-top-28 lg:-top-32 xl:-top-36 w-32 sm:w-44 md:w-56 lg:w-64 xl:w-72 object-contain drop-shadow-2xl z-20 pointer-events-none"
       />
-      {/* Leaping Dolphin 2 (Left side) - positioned cleanly at section boundary */}
+      {/* Leaping Dolphin 2 (Left side) - Restored to grand, majestic size */}
       <img
         src={dolphinImg}
         alt="Dolphin"
         aria-hidden="true"
         loading="lazy"
-        width={224}
-        height={224}
-        className="absolute left-3 sm:left-8 md:left-12 -top-10 sm:-top-14 md:-top-18 w-20 sm:w-28 md:w-36 lg:w-44 object-contain drop-shadow-xl z-20 pointer-events-none"
-        style={{ transform: 'scaleX(-1)' }}
+        width={320}
+        height={320}
+        className="absolute left-2 sm:left-6 md:left-10 lg:left-14 -top-14 sm:-top-20 md:-top-28 lg:-top-32 xl:-top-36 w-32 sm:w-44 md:w-56 lg:w-64 xl:w-72 object-contain drop-shadow-2xl z-20 pointer-events-none -scale-x-100"
       />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
