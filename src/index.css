@@ -47,6 +47,17 @@ html {
   scrollbar-width: none;  /* Firefox */
 }
 
+@keyframes oceanShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-ocean-shimmer {
+  background-size: 200% 200%;
+  animation: oceanShimmer 4s ease-in-out infinite;
+}
+
 /* 3D Disney Water Drop Custom Cursor for Mouse Devices */
 @media (pointer: fine) {
   .water-drop-cursor-active,

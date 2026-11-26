@@ -112,7 +112,10 @@ const Hero = ({ onSelectLesson }) => {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300"></span>
             </span>
             <span className="text-white font-extrabold tracking-wide text-xs sm:text-sm truncate">
-              Pondicherry's 1st Sea Kayaking & SUP School
+              Pondicherry's{' '}
+              <span className="text-yellow-300 font-black drop-shadow-[0_0_10px_rgba(253,224,71,0.8)]">1st</span>{' '}
+              <span className="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-cyan-400 to-sky-500 text-white font-black shadow-[0_0_12px_rgba(34,211,238,0.7)]">Sea</span>{' '}
+              Kayaking & SUP School
             </span>
           </motion.div>
 
@@ -120,12 +123,45 @@ const Hero = ({ onSelectLesson }) => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold leading-[1.14] mb-3 sm:mb-4 text-white tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold leading-[1.2] mb-3 sm:mb-4 text-white tracking-tight"
             style={{ textShadow: "0px 10px 30px rgba(0,0,0,0.85)" }}
           >
-            Pondicherry's First <br className="hidden sm:block" />
+            Pondicherry's{' '}
+            <span className="relative inline-block mx-1 align-baseline">
+              <span className="relative z-10 inline-flex items-baseline text-[1.12em] font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00f5ff] via-white to-[#38ef7d] animate-ocean-shimmer drop-shadow-[0_4px_22px_rgba(0,245,255,0.95)]">
+                1<sup className="text-[0.55em] font-black text-[#00f5ff] ml-0.5 drop-shadow-[0_0_12px_rgba(0,245,255,1)]">st</sup>
+              </span>
+              <motion.svg
+                viewBox="0 0 80 14"
+                fill="none"
+                aria-hidden="true"
+                className="absolute -bottom-1.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none drop-shadow-[0_0_10px_rgba(0,245,255,0.95)]"
+                animate={shouldReduceMotion ? undefined : { x: [-2, 2, -2] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <path
+                  d="M2 8C12 2 22 12 32 6C42 1 52 11 62 5C69 2 74 7 78 5"
+                  stroke="url(#waveGrad1)"
+                  strokeWidth="3.8"
+                  strokeLinecap="round"
+                />
+                <defs>
+                  <linearGradient id="waveGrad1" x1="0" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#00f5ff" />
+                    <stop offset="0.5" stopColor="#ffffff" />
+                    <stop offset="1" stopColor="#2dd4bf" />
+                  </linearGradient>
+                </defs>
+              </motion.svg>
+            </span>{' '}
+            <br className="hidden sm:block" />
+            <span className="relative inline-flex items-center mr-2.5 px-3 sm:px-3.5 py-0.5 sm:py-1 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-teal-400 animate-ocean-shimmer border-2 border-cyan-100/90 shadow-[0_0_30px_rgba(6,182,212,0.9),inset_0_1px_2px_rgba(255,255,255,0.75)]">
+              <span className="text-white font-black tracking-wide drop-shadow-[0_2px_6px_rgba(3,105,161,0.9)]">
+                Sea
+              </span>
+            </span>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-amber-300 drop-shadow-lg">
-              Sea Kayaking & SUP School
+              Kayaking & SUP School
             </span>
           </motion.h1>
 
