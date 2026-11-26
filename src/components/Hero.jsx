@@ -112,7 +112,7 @@ const Hero = ({ onSelectLesson }) => {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300"></span>
             </span>
             <span className="text-white font-extrabold tracking-wide text-xs sm:text-sm truncate">
-              Pondicherry's 1st Kayaking & Paddling School
+              Pondicherry's 1st Sea Kayaking & SUP School
             </span>
           </motion.div>
 
@@ -125,7 +125,7 @@ const Hero = ({ onSelectLesson }) => {
           >
             Pondicherry's First <br className="hidden sm:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-amber-300 drop-shadow-lg">
-              Kayaking & Paddling School
+              Sea Kayaking & SUP School
             </span>
           </motion.h1>
 
