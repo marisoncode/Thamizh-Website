@@ -37,7 +37,7 @@ const Footer = ({ isDetailPage = false, onNavigateSection }) => {
                 <FaMapMarkerAlt className="text-vibrantAccent text-lg mt-1 flex-shrink-0" />
                 <span className="text-left">
                   B23, South Street, Chinnamuthaliyarchavadi,<br/>
-                  Villupuram (Pondicherry), Tamil Nadu – 605602
+                  Auroville Beach (Pondicherry), Tamil Nadu – 605602
                 </span>
               </p>
             </div>

@@ -65,7 +65,7 @@ const Contact = () => {
                 <p className="text-gray-600 font-medium">
                   B23, South Street,<br />
                   Chinnamuthaliyarchavadi,<br />
-                  Villupuram (Pondicherry), TN – 605602
+                  Auroville Beach (Pondicherry), TN – 605602
                 </p>
               </div>
             </div>

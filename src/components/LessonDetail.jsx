@@ -1,12 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaClock, FaShieldAlt, FaUsers, FaCheckCircle } from 'react-icons/fa';
 import { BsWhatsapp } from 'react-icons/bs';
 import { LESSONS, buildLessonWhatsAppUrl } from '../data/lessons';
 
 const LessonDetail = ({ lesson, onBack, onSelectLesson }) => {
   const otherLessons = LESSONS.filter((item) => item.slug !== lesson.slug);
   const whatsappUrl = buildLessonWhatsAppUrl(lesson.title);
+  const packageGroups =
+    lesson.slug === 'kayaking'
+      ? [
+          {
+            id: 'mangrove',
+            title: 'Mangrove Kayaking',
+            packages: lesson.packages.filter((pkg) => pkg.category === 'mangrove'),
+          },
+          {
+            id: 'sea',
+            title: 'Sea Kayaking',
+            packages: lesson.packages.filter((pkg) => pkg.category === 'sea'),
+          },
+        ]
+      : [{ id: lesson.slug, title: null, packages: lesson.packages }];
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -38,8 +53,11 @@ const LessonDetail = ({ lesson, onBack, onSelectLesson }) => {
               {lesson.subtitle}
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-4">
-              {lesson.title}
+              Discover {lesson.title}
             </h1>
+            <span className="inline-flex items-center rounded-full border border-turquoise/50 bg-turquoise/15 px-4 py-2 text-sm font-bold text-lightCyan mb-4">
+              For swimmers &amp; non-swimmers
+            </span>
             <p className="text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed mb-8">
               {lesson.shortDescription}
             </p>
@@ -64,55 +82,178 @@ const LessonDetail = ({ lesson, onBack, onSelectLesson }) => {
         <div className="container mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-deepBlue mb-3">
-              {lesson.title} Packages
+              {lesson.slug === 'kayaking' ? 'Kayaking Courses' : `${lesson.title} Classes`}
             </h2>
             <div className="w-24 h-1 bg-vibrantAccent mx-auto rounded-full" />
           </div>
 
-          <div
-            className={`grid grid-cols-1 gap-8 max-w-5xl mx-auto ${
-              lesson.packages.length === 1
-                ? 'md:grid-cols-1 max-w-md'
-                : 'md:grid-cols-2'
-            }`}
-          >
-            {lesson.packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={pkg.image}
-                    alt={`${pkg.name} in Puducherry`}
-                    loading="lazy"
-                    width={480}
-                    height={256}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-7 flex-grow flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-800 mb-2">{pkg.name}</h3>
-                    <p className="text-gray-600 leading-relaxed">{pkg.description}</p>
-                  </div>
+          <div className="max-w-6xl mx-auto mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="flex items-center gap-3 rounded-2xl bg-deepBlue px-5 py-4 text-white shadow-lg">
+                <FaUsers className="shrink-0 text-2xl text-turquoise" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs font-black uppercase tracking-wider text-turquoise">Swimmers &amp; non-swimmers</span>
+                  <span className="text-sm font-bold">Tell us your comfort level</span>
                 </div>
               </div>
-            ))}
-          </div>
-
-          {/* Placeholder Details Block (ready for full page details later) */}
-          <div className="max-w-5xl mx-auto mt-14 bg-white rounded-3xl p-8 md:p-12 shadow-md border border-dashed border-oceanBlue/40 text-center">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-oceanBlue bg-lightCyan px-4 py-1.5 rounded-full mb-4">
-              Lesson Details
-            </span>
-            <h3 className="text-2xl md:text-3xl font-bold text-deepBlue mb-3">
-              More {lesson.title} Details Coming Soon
-            </h3>
-            <p className="text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              {lesson.heroDescription}
+              <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-deepBlue shadow-lg border border-gray-100">
+                <FaShieldAlt className="shrink-0 text-2xl text-oceanBlue" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs font-black uppercase tracking-wider text-oceanBlue">Safety briefing</span>
+                  <span className="text-sm font-bold">Equipment, route &amp; conditions</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-deepBlue shadow-lg border border-gray-100">
+                <FaCheckCircle className="shrink-0 text-2xl text-oceanBlue" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs font-black uppercase tracking-wider text-oceanBlue">Instructor guidance</span>
+                  <span className="text-sm font-bold">Paced to your experience</span>
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 text-center text-sm text-gray-600">
+              Non-swimmers: please tell us before booking. Participation depends on the activity, water conditions, and instructor assessment.
             </p>
           </div>
+
+          {packageGroups.map((group) => (
+            <section key={group.id} className="mb-14 last:mb-0">
+              {group.title && (
+                <div className="max-w-6xl mx-auto mb-6">
+                  <h3 className="text-2xl md:text-3xl font-extrabold text-deepBlue">
+                    {group.title}
+                  </h3>
+                  <p className="mt-1 text-gray-600">Choose a single- or double-seater kayak.</p>
+                </div>
+              )}
+              <div
+                className={`grid grid-cols-1 gap-8 mx-auto ${
+                  group.packages.length === 1
+                    ? 'md:grid-cols-1 max-w-md'
+                    : group.packages.length === 3
+                      ? 'md:grid-cols-2 lg:grid-cols-3 max-w-7xl'
+                      : 'md:grid-cols-2 max-w-6xl'
+                }`}
+              >
+                {group.packages.map((pkg) => (
+                <article
+                  key={pkg.id}
+                  className="relative overflow-hidden rounded-[2rem] bg-white shadow-xl border border-gray-100 flex flex-col h-full"
+                >
+                  {pkg.badge && (
+                    <div className="absolute top-5 right-5 z-10 rounded-full bg-white/95 px-4 py-2 text-[11px] font-black tracking-[0.12em] text-deepBlue shadow-lg">
+                      {pkg.badge}
+                    </div>
+                  )}
+
+                  <div className="relative h-52 overflow-hidden">
+                    <img
+                      src={pkg.image}
+                      alt={`${pkg.name} in Puducherry`}
+                      loading="lazy"
+                      width={640}
+                      height={288}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-deepBlue/80 via-transparent to-black/10" />
+                  </div>
+
+                  <div className="p-7 md:p-8 flex-grow flex flex-col">
+                    <h3 className="text-2xl md:text-3xl font-extrabold text-deepBlue mb-3 pr-16">
+                      {pkg.name}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed mb-5">{pkg.description}</p>
+
+                    {pkg.goal && (
+                      <div className="mb-5 rounded-2xl bg-lightCyan px-5 py-4">
+                        <span className="block text-xs font-black uppercase tracking-widest text-oceanBlue mb-1">
+                          Course goal
+                        </span>
+                        <p className="font-bold text-deepBlue">{pkg.goal}</p>
+                      </div>
+                    )}
+
+                    {(pkg.duration || pkg.format || pkg.level) && (
+                      <div className={`grid grid-cols-1 ${
+                        pkg.format || pkg.level ? 'sm:grid-cols-2' : ''
+                      } gap-3 mb-5`}>
+                        {pkg.duration && (
+                          <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+                            <FaClock className="text-oceanBlue" aria-hidden="true" />
+                            <div>
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Duration</span>
+                              <span className="font-bold text-gray-800">{pkg.duration}</span>
+                            </div>
+                          </div>
+                        )}
+                        {(pkg.format || pkg.level) && (
+                          <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+                            {pkg.format?.includes('instructor') ? (
+                              <FaUsers className="text-oceanBlue" aria-hidden="true" />
+                            ) : (
+                              <FaShieldAlt className="text-oceanBlue" aria-hidden="true" />
+                            )}
+                            <div>
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                {pkg.level ? 'Level' : 'Format'}
+                              </span>
+                              <span className="font-bold text-gray-800">{pkg.level || pkg.format}</span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {pkg.slotRequirement && (
+                      <div className="mb-5 rounded-xl border border-oceanBlue/10 bg-lightCyan/60 px-4 py-3">
+                        <span className="text-sm font-bold text-deepBlue">{pkg.slotRequirement}</span>
+                      </div>
+                    )}
+
+                    {pkg.bestFor && (
+                      <div className="mb-5 rounded-xl border border-oceanBlue/10 bg-lightCyan/60 px-4 py-3">
+                        <span className="block text-[10px] font-black uppercase tracking-widest text-oceanBlue mb-1">
+                          Best for
+                        </span>
+                        <p className="text-sm font-medium text-deepBlue">{pkg.bestFor}</p>
+                      </div>
+                    )}
+
+                    {pkg.includes && (
+                      <div className="mb-7">
+                        <h4 className="text-sm font-black uppercase tracking-widest text-deepBlue mb-3">
+                          {pkg.includesTitle || (pkg.goal ? 'Skills covered' : 'What is included')}
+                        </h4>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                          {pkg.includes.map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-sm text-gray-700">
+                              <FaCheckCircle className="mt-0.5 shrink-0 text-turquoise" aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {pkg.price && (
+                      <div className="mt-auto flex items-end justify-between gap-4 border-t border-gray-100 pt-5">
+                      <div>
+                        <span className="block text-xs font-bold uppercase tracking-wider text-gray-400">
+                          {lesson.slug === 'kayaking' ? 'Price' : 'Course price'}
+                        </span>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-3xl md:text-4xl font-black text-oceanBlue">₹{pkg.price}</span>
+                          <span className="text-sm font-bold text-gray-500">{pkg.priceLabel}</span>
+                        </div>
+                      </div>
+                      </div>
+                    )}
+                  </div>
+                </article>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       </section>
 

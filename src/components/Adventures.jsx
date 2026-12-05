@@ -34,15 +34,18 @@ const LessonCard = ({ lesson, index, onSelectLesson }) => (
           {lesson.subtitle}
         </span>
         <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mt-1 mb-3">
-          {lesson.title}
+          Discover {lesson.title}
         </h3>
+        <span className="inline-flex rounded-full bg-lightCyan px-3 py-1 text-xs font-bold text-oceanBlue mb-4">
+          Swimmers &amp; non-swimmers
+        </span>
         <p className="text-gray-600 leading-relaxed mb-6">
           {lesson.shortDescription}
         </p>
       </div>
 
       <span className="inline-flex items-center gap-2 font-bold text-oceanBlue group-hover:text-deepBlue transition-colors">
-        Explore {lesson.title}
+        {lesson.slug === 'kayaking' ? 'Kayaking Courses' : `${lesson.title} Classes`}
         <FaArrowRight className="text-sm group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true" />
       </span>
     </div>
